@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philippe Heitz – Portfolio Mechatronik & Robotik</title>
+<meta name="claude:search" content="Personal engineering portfolio website with a dark theme. Shows university projects in robotics and mechatronics with videos and figures: a sorting robotic arm, an EMG prosthesis prototype, predictive maintenance with machine learning, and a finite element study. Also includes experience, skills, CV download and contact links.">
+<meta name="description" content="Portfolio of Philippe Heitz, mechatronics and robotics engineering student at UTC (France). Robotic arm, myoelectric prosthesis, predictive maintenance, FEA.">
+<style>
+:root{
+  --bg:#0e1116;--panel:#161b22;--panel2:#1c232d;--line:#2a3341;
+  --text:#e8edf3;--muted:#9aa7b6;--accent:#f2a93b;--accent2:#5cc8ff;
+  --radius:14px;--max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+nav .brand{font-weight:700;letter-spacing:.3px;color:var(--text)}
+nav .links a{color:var(--muted);margin-left:22px;font-size:.93rem}
+nav .links a:hover{color:var(--text);text-decoration:none}
+header{padding:90px 0 70px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:14px 0 18px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:720px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.tag{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:.85rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.primary{background:var(--accent);color:#1b1305;border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+section{padding:70px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.8rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:38px}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-bottom:34px}
+.project .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.project h3{font-size:1.4rem}
+.project .meta{color:var(--muted);font-size:.88rem}
+.project .pitch{color:var(--muted);margin-bottom:20px;max-width:820px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+.grid.rev{grid-template-columns:1fr 1.25fr}
+.media{display:flex;flex-direction:column;gap:12px}
+.media video,.media img{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;display:block}
+.media img{background:#fff}
+.media .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cap{font-size:.82rem;color:var(--muted);margin-top:-4px}
+.portrait{max-height:460px;object-fit:contain}
+ul.points{list-style:none}
+ul.points li{padding-left:22px;position:relative;margin-bottom:9px}
+ul.points li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi b{display:block;font-size:1.15rem;color:var(--accent)}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.stack{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.stack b{color:var(--text);font-weight:600}
+.soon{border:1px dashed var(--line);border-radius:10px;padding:26px;color:var(--muted);text-align:center;font-size:.9rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h4{margin-bottom:8px}
+.card p,.card li{color:var(--muted);font-size:.93rem}
+.exp{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.exp .head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}
+.me{width:240px;height:240px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.lang a{color:var(--muted);margin-left:10px;font-size:.88rem;font-weight:600}
+.lang a.on{color:var(--accent)}
+footer{padding:50px 0 70px;color:var(--muted);text-align:center;font-size:.9rem}
+footer .cta{justify-content:center;margin-bottom:22px}
+@media(max-width:820px){
+  .grid,.grid.rev{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  nav .links{display:none}
+  .hero{grid-template-columns:1fr}
+  .me{width:150px;height:150px;order:-1}
+  header{padding:60px 0 50px}
+  .project{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Philippe Heitz</a>
+  <div class="links"><a href="#projects">Projekte</a><a href="#experience">Erfahrung</a><a href="#skills">Kompetenzen</a><a href="#contact">Kontakt</a></div>
+  <div class="lang"><a href="index.html" class="LEN">EN</a><a href="de.html" class="on">DE</a><a href="fr.html" class="LFR">FR</a></div>
+</div></nav>
+
+<header id="top"><div class="wrap hero"><div>
+  <div class="eyebrow">Mechatronik &amp; Robotik</div>
+  <h1>Philippe Heitz</h1>
+  <p class="lead">Ingenieurstudent an der Université de Technologie de Compiègne (UTC), Frankreich, mit Nebenfach Mechatronik, Aktorik, Robotik und Systeme. Ich bringe Mechanik, Elektronik und Software in einem System zusammen: von einem Roboterarm, der Objekte per Kamera sortiert, bis zu einer Prothese, die durch Muskelsignale gesteuert wird.</p>
+  <div class="tags">
+    <span class="tag">Suche ein 6-monatiges Praktikum · Sept. 2027 – Feb. 2028</span>
+    <span class="tag">Abschluss Feb. 2028</span>
+    <span class="tag">Erfahrung in China · Austausch in Portugal</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#projects">Projekte ansehen</a>
+    <a class="btn" href="assets/CV_Philippe_Heitz.pdf" target="_blank" rel="noopener">Lebenslauf herunterladen</a>
+    <a class="btn" href="https://www.linkedin.com/in/philippe-h-engineer/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div><img class="me" src="assets/photo.jpg" alt="Philippe Heitz"></div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projekte</h2>
+  <p class="sub">Studienprojekte in Robotik, Embedded Systems, Simulation und Daten.</p>
+
+  <!-- 1. Robotic arm -->
+  <article class="project">
+    <div class="head"><h3>6-Achs-Roboterarm zur automatischen Sortierung</h3><span class="meta">UTC · März – Juli 2026</span></div>
+    <p class="pitch">Eine Sortierzelle, in der ein 6-Achs-Arm farbige Blöcke per Kamera erkennt, greift und jeweils auf dem passenden Ziel ablegt. Der Arm lässt sich auch manuell per Joystick oder Infrarot-Fernbedienung steuern.</p>
+    <div class="grid">
+      <div class="media">
+        <video src="assets/bras-tri-auto.mp4" poster="assets/bras-poster.jpg" controls muted playsinline preload="metadata"></video>
+        <div class="cap">Automatikmodus: Die Kamera erkennt den roten Block, der Arm greift und sortiert ihn.</div>
+      </div>
+      <div>
+        <ul class="points">
+          <li>Programmierung der Armsteuerung in C auf einem MSP432-Mikrocontroller.</li>
+          <li>Integration von Kamera, manueller Steuerung und Motoren in ein einziges Programm, der schwierigste Teil des Projekts.</li>
+          <li>Implementierung eines IR-Fernbedienungsprotokolls für die kabellose manuelle Steuerung.</li>
+        </ul>
+        <p class="stack"><b>Werkzeuge:</b> C · MSP432 · Kamera · IR-Protokoll</p>
+      </div>
+    </div>
+    <div class="grid rev" style="margin-top:22px">
+      <div>
+        <ul class="points">
+          <li>Manueller Modus: Der Arm wird von Hand gesteuert, um den Block zu greifen und abzulegen.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <video class="portrait" src="assets/bras-joystick.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="cap">Manueller Modus mit Joystick.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. Prosthesis -->
+  <article class="project">
+    <div class="head"><h3>Prototyp einer myoelektrischen Prothese</h3><span class="meta">UTC · Dez. 2026</span></div>
+    <p class="pitch">Ein Prothesenfinger, der sich in Echtzeit beugt und öffnet, wenn sich die Unterarmmuskeln anspannen, aufgebaut als vollständige Kette vom Muskelsignal bis zum Motor.</p>
+    <div class="grid">
+      <div class="media">
+        <video class="portrait" src="assets/emg-prothese.mp4" poster="assets/emg-prothese-poster.jpg" controls muted playsinline preload="metadata"></video>
+        <div class="cap">EMG-Elektroden am Unterarm; der Roboterfinger auf dem Tisch folgt der Kontraktion.</div>
+      </div>
+      <div>
+        <ul class="points">
+          <li>Erfassung der Muskelsignale (EMG) des Unterarms auf einem Raspberry Pi Pico.</li>
+          <li>Berechnung ihrer RMS-Amplitude in Echtzeit.</li>
+          <li>Programmierung der MicroPython-Regelschleife für den Fingerservo, mit Glättung des Ausgangs und Wegbegrenzung.</li>
+        </ul>
+        <p class="stack"><b>Werkzeuge:</b> MicroPython · Raspberry Pi Pico · EMG · Servosteuerung · Signalverarbeitung</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. Turbofan -->
+  <article class="project">
+    <div class="head"><h3>Vorausschauende Wartung von Turbofan-Triebwerken</h3><span class="meta">UTC · Herbst 2026 · NASA-C-MAPSS-Daten</span></div>
+    <p class="pitch">Schätzung des Verschleißzustands eines Flugzeugtriebwerks anhand seiner Bordsensoren, um die Wartung vor dem Ausfall zu planen, ohne intakte Teile zu ersetzen.</p>
+    <div class="media" style="margin-bottom:22px">
+      <img src="assets/turbofan-schema-capteurs.jpg" alt="Turbofan engine diagram with the position of each sensor">
+      <div class="cap">Triebwerksmodule und die als Modelleingänge verwendeten Sensoren.</div>
+    </div>
+    <div class="grid">
+      <div class="media">
+        <img src="assets/turbofan-resultats-modeles.jpg" alt="Cross-validation errors of five models and confusion matrix of the random forest">
+        <div class="cap">Links: Kreuzvalidierungsfehler der 5 Modelle. Rechts: Konfusionsmatrix des gewählten Random Forest.</div>
+        <img src="assets/turbofan-kmeans.jpg" alt="K-Means: ARI and elbow method versus number of clusters">
+        <div class="cap">Unüberwachte Analyse: K-Means findet K = 3.</div>
+      </div>
+      <div>
+        <ul class="points">
+          <li>Umwandlung der Restlebensdauer in 4 Dringlichkeitsklassen, von intakt bis sofortiges Flugverbot.</li>
+          <li>Vergleich von 5 überwachten Modellen (Naive Bayes, logistische Regression, LASSO, beschnittener Baum, Random Forest) mit 5-facher Kreuzvalidierung.</li>
+          <li>Auswahl des Random Forest: beste Genauigkeit, und kein gefährdetes Triebwerk wurde je als intakt eingestuft.</li>
+          <li>K-Means fand die zwei Fehlermodi des Datensatzes (HPC und Fan) ohne Labels; LASSO isolierte 4 Schlüsselsensoren.</li>
+          <li>Messung des CO₂-Fußabdrucks jedes Modells mit CodeCarbon.</li>
+        </ul>
+        <div class="kpis">
+          <div class="kpi"><b>86%</b><span>Testgenauigkeit</span></div>
+          <div class="kpi"><b>0</b><span>Fehler „Gefahr → intakt“</span></div>
+          <div class="kpi"><b>0,015 g</b><span>CO₂-Äq. fürs Training</span></div>
+        </div>
+        <p class="stack"><b>Werkzeuge:</b> Python · scikit-learn · CodeCarbon</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. EV traction drive -->
+  <article class="project">
+    <div class="head"><h3>Simulation eines Elektrofahrzeug-Antriebsstrangs</h3><span class="meta">UTC · Herbst 2026 · OpenModelica</span></div>
+    <p class="pitch">Simulation eines kompletten Elektrofahrzeug-Antriebsstrangs auf realen Fahrzyklen, um den Motor auszulegen und die Übersetzung zu wählen.</p>
+    <div class="grid">
+      <div class="soon">Simulationsergebnisse folgen in Kürze.</div>
+      <div>
+        <ul class="points">
+          <li>Modellierung des Antriebsstrangs in OpenModelica: Batterie, Umrichter, Elektromotor und Fahrzeug.</li>
+          <li>Simulation eines Stadtzyklus und des NEFZ.</li>
+          <li>Vergleich dreier Übersetzungen hinsichtlich thermischem Äquivalentmoment, Feldschwächungszeit und Joule-Verlusten.</li>
+          <li>Ergänzung eines thermischen Motormodells, um die Temperatur über lange Laufzeiten zu verfolgen.</li>
+        </ul>
+        <p class="stack"><b>Werkzeuge:</b> OpenModelica · Bibliothek ElectroMechanicalDrives</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7. Handling machine -->
+  <article class="project">
+    <div class="head"><h3>Handhabungsmaschine für Kfz-Kraftstofftanks</h3><span class="meta">UTC · Feb. – Juli 2025</span></div>
+    <p class="pitch">Konstruktion einer Maschine, die Kfz-Kraftstofftanks hebt, senkt und dreht.</p>
+    <div class="grid">
+      <div class="soon">CAD-Modelle und Zeichnungen folgen in Kürze.</div>
+      <div>
+        <ul class="points">
+          <li>Erstellung des Lastenhefts und Entwurf der kinematischen Schemata.</li>
+          <li>Durchführung der mechanischen Berechnungen und Auswahl der Normteile.</li>
+          <li>Erstellung der 3D-CAD-Modelle und der technischen A0-Zeichnungen.</li>
+        </ul>
+        <p class="stack"><b>Werkzeuge:</b> CATIA · Creo · AutoCAD</p>
+      </div>
+    </div>
+  </article>
+  <!-- 4. Fuselage -->
+  <article class="project">
+    <div class="head"><h3>FEM-Analyse eines Flugzeugrumpfs</h3><span class="meta">UTC · Frühjahr 2025 · Abaqus</span></div>
+    <p class="pitch">FEM-Studie eines als Stahlfachwerk modellierten Flugzeugrumpfs: Modalanalyse und statischer Torsionsversuch.</p>
+    <div class="grid">
+      <div class="media">
+        <img src="assets/fuselage-torsion.jpg" alt="Abaqus result of the torsion test on the fuselage truss">
+        <div class="cap">Statischer Torsionsversuch: eingespanntes Heck, 1.000 N an 4 Knoten.</div>
+        <div class="pair">
+          <img src="assets/fuselage-poutres.jpg" alt="Truss with beam elements added to remove internal mechanisms">
+          <img src="assets/fuselage-convergence.jpg" alt="Mesh convergence of stress and displacement">
+        </div>
+        <div class="cap">Links: hinzugefügte Balkenelemente gegen innere Mechanismen. Rechts: Netzkonvergenz.</div>
+      </div>
+      <div>
+        <ul class="points">
+          <li>Vergleich zweier FEM-Modelle desselben Fachwerks: Stabelemente und B31-Balkenelemente.</li>
+          <li>Beseitigung der inneren Mechanismen des Stabmodells durch Verstärkung mit Balkenelementen.</li>
+          <li>Modalanalyse frei-frei (6 Starrkörpermoden, erste elastische Mode bei 13,84 Hz) und eingespannt.</li>
+          <li>Statischer Torsionsversuch und Netzkonvergenzstudie: Verschiebungen konvergieren schneller als Spannungen, ein grobes Netz unterschätzt die Spannungen.</li>
+        </ul>
+        <div class="kpis">
+          <div class="kpi"><b>13,84 Hz</b><span>erste elastische Mode</span></div>
+          <div class="kpi"><b>355 MPa</b><span>max. von Mises (Balken)</span></div>
+        </div>
+        <p class="stack"><b>Werkzeuge:</b> Abaqus · Modalanalyse · statische Analyse · Netzkonvergenz</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6. Canal Care -->
+  <article class="project">
+    <div class="head"><h3>Canal Care – Software für vorausschauende Wartung</h3><span class="meta">März – Juli 2024</span></div>
+    <p class="pitch">Start-up-Projekt auf Basis von Machine Learning für vorausschauende Wartung.</p>
+    <ul class="points">
+      <li>Mitgründer des Projekts.</li>
+      <li>Auszeichnung „Best Software Design“ bei einem Innovationswettbewerb.</li>
+    </ul>
+  </article>
+
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Erfahrung</h2>
+  <p class="sub">Industrielle und internationale Erfahrung.</p>
+  <div class="exp">
+    <div class="head"><h3>Praktikant Projektkoordination Engineering · Alstom, Shanghai</h3><span class="meta">Sept. 2025 – Feb. 2026</span></div>
+    <ul class="points">
+      <li>Verfolgung von Meilensteinen und Liefergegenständen für 5 Projekte auf 3 Kontinenten.</li>
+      <li>Ursachenanalyse technischer Probleme und Umsetzung von Korrekturmaßnahmen.</li>
+      <li>Koordination der Teams aus Konstruktion, Produktion und Qualitätskontrolle.</li>
+      <li>Erstellung und Pflege technischer Dokumente, Stücklisten und Prüfberichte nach Alstom-Standards.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Kompetenzen</h2>
+  <p class="sub">Was ich in meinen Projekten einsetze.</p>
+  <div class="cols">
+    <div class="card"><h4>Embedded &amp; Programmierung</h4><p>C, Python, MicroPython, VBA · MSP432, Raspberry Pi Pico · Sensoren, Aktoren, PWM</p></div>
+    <div class="card"><h4>Ingenieursoftware</h4><p>MATLAB/Simulink, LabVIEW, OpenModelica · CATIA, Creo, AutoCAD · Abaqus</p></div>
+    <div class="card"><h4>Sprachen</h4><p>Französisch (Muttersprache) · Englisch (C1) · Deutsch (B1) · Chinesisch (A2) · Portugiesisch (A2)</p></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="cta">
+    <a class="btn primary" href="mailto:philippe.heitz@etu.utc.fr">E-Mail schreiben</a>
+    <a class="btn" href="https://www.linkedin.com/in/philippe-h-engineer/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="assets/CV_Philippe_Heitz.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+  </div>
+  <p>Philippe Heitz · philippe.heitz@etu.utc.fr · Straßburg, Frankreich</p>
+</div></footer>
+
+</body>
+</html>
